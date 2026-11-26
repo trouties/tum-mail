@@ -1,0 +1,18 @@
+{
+  "name": "tum-mail",
+  "displayName": "TUM Mail",
+  "version": "1.0.0",
+  "description": "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails.",
+  "author": {
+    "name": "trouties",
+    "url": "https://github.com/trouties"
+  },
+  "repository": "https://github.com/trouties/tum-mail",
+  "homepage": "https://github.com/trouties/tum-mail#readme",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Triage my unread TUM emails and group important messages from professors or exam offices",
+    "Search my TUM mailbox for emails about thesis registration or exam dates",
+    "Draft a polite reply to the latest email thread and preview it before sending"
+  ]
+}

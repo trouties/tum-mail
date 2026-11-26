@@ -1,0 +1,23 @@
+{
+  "name": "tum-mail",
+  "displayName": "TUM Mail",
+  "version": "1.0.0",
+  "description": "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails.",
+  "author": {
+    "name": "trouties",
+    "url": "https://github.com/trouties"
+  },
+  "repository": "https://github.com/trouties/tum-mail",
+  "homepage": "https://github.com/trouties/tum-mail#readme",
+  "license": "MIT",
+  "keywords": [
+    "tum",
+    "munich",
+    "email",
+    "exchange",
+    "ews",
+    "lrz",
+    "academic",
+    "scheduler"
+  ]
+}

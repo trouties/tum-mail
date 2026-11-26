@@ -1,0 +1,5 @@
+{
+  "name": "tum-mail",
+  "version": "1.0.0",
+  "description": "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails."
+}

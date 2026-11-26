@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tum-mail"
+version = "1.0.0"
+description = "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+  { name = "trouties", email = "trouties@users.noreply.github.com" },
+]
+keywords = ["tum", "munich", "exchange", "ews", "email", "mcp", "agent-skills"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Email",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/trouties/tum-mail"
+Repository = "https://github.com/trouties/tum-mail"
+Issues = "https://github.com/trouties/tum-mail/issues"
+
+[project.scripts]
+tummail = "tummail:main"
+tum-mail = "tummail:main"
+
+[tool.setuptools]
+package-dir = { "" = "skills/tum-mail/scripts" }
+py-modules = ["tummail"]
