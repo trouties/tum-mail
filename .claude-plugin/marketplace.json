@@ -1,6 +1,6 @@
 {
   "name": "tum-mail-marketplace",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Marketplace catalog for the tum-mail skill and plugin.",
   "owner": {
     "name": "trouties"
@@ -9,7 +9,7 @@
     {
       "name": "tum-mail",
       "description": "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

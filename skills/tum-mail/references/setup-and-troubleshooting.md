@@ -51,3 +51,8 @@ tummail config set timezone "Europe/Berlin"
 | `UNKNOWN_REF` / `EWS_ERROR_ErrorItemNotFound` | Ref stale or item moved/deleted; re-run `list` or `get` |
 | `INVALID_RECIPIENT` | Name given instead of email address; run `resolve --name ...` first |
 | `ATTACHMENTS_TOO_LARGE` | Attachments exceed 25 MB; share a cloud link or pass `--force` |
+
+## 6. OpenAI Codex & Sandbox Notes
+
+- **Plugin & Skill setup:** Install via `codex plugin marketplace add trouties/tum-mail` followed by `codex plugin add tum-mail@tum-mail-marketplace`, or install the skill with `npx skills add trouties/tum-mail`. Trigger explicitly with `$tum-mail` or ask in natural language.
+- **Sandbox restrictions:** Under Codex `read-only` or network-restricted sandboxes, shell invocations of `tummail.py` may require approval to reach the OS keyring and `mail.tum.de`. To run mail tools outside the command sandbox, install the CLI (`uv tool install git+https://github.com/trouties/tum-mail`) and register the MCP server (`codex mcp add tum-mail -- tummail mcp`).

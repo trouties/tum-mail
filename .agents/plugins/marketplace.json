@@ -1,0 +1,20 @@
+{
+  "name": "tum-mail-marketplace",
+  "interface": {
+    "displayName": "TUM Mail"
+  },
+  "plugins": [
+    {
+      "name": "tum-mail",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Communication"
+    }
+  ]
+}

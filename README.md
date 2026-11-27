@@ -12,7 +12,7 @@ Supports reading, searching, triaging, drafting, replying, organizing, downloadi
 
 #### Option A — Universal Agent Skill `(Recommended)`
 
-Works with Claude Code, Cursor, Codex CLI, Antigravity, Gemini CLI, GitHub Copilot, and Windsurf:
+Works with Claude Code, OpenAI Codex (CLI & Desktop App), Cursor, Antigravity, Gemini CLI, GitHub Copilot, and Windsurf:
 
 ```bash
 npx skills add trouties/tum-mail
@@ -25,6 +25,11 @@ npx skills add trouties/tum-mail
   /plugin marketplace add trouties/tum-mail
   /plugin install tum-mail@tum-mail-marketplace
   ```
+- **OpenAI Codex (CLI & Desktop App / ChatGPT):**
+  ```bash
+  codex plugin marketplace add trouties/tum-mail
+  codex plugin add tum-mail@tum-mail-marketplace
+  ```
 - **Google Antigravity:**
   ```bash
   agy plugin install https://github.com/trouties/tum-mail
@@ -36,7 +41,7 @@ npx skills add trouties/tum-mail
 
 #### Option C — Standalone CLI & MCP Server (`uv` / `pipx`)
 
-Recommended if you want `tummail` on `PATH` for terminal use or GUI MCP clients such as Claude Desktop:
+Recommended if you want `tummail` on `PATH` for terminal use or MCP clients such as Claude Desktop and OpenAI Codex:
 
 ```bash
 uv tool install git+https://github.com/trouties/tum-mail
@@ -116,18 +121,27 @@ Run `tummail help` for all actions and options.
 
 ## MCP Server (Optional)
 
-For GUI clients without shell access (such as Claude Desktop), install the CLI via Option C and add this to your client's MCP configuration:
+Install the CLI via Option C to expose `tum-mail` as a local `stdio` MCP server (`tum_mail_*` tools):
 
-```json
-{
-  "mcpServers": {
-    "tum-mail": {
-      "command": "tummail",
-      "args": ["mcp"]
+- **OpenAI Codex (CLI & Desktop App):**
+  ```bash
+  codex mcp add tum-mail -- tummail mcp
+  ```
+  *(Equivalent to adding `[mcp_servers.tum-mail]` with `command = "tummail"` and `args = ["mcp"]` in `~/.codex/config.toml`; runs outside the Codex command sandbox.)*
+
+- **Claude Desktop & other JSON-based MCP clients:**
+  ```json
+  {
+    "mcpServers": {
+      "tum-mail": {
+        "command": "tummail",
+        "args": ["mcp"]
+      }
     }
   }
-}
-```
+  ```
+
+> **Note for ChatGPT:** Web-based ChatGPT (`chatgpt.com`) runs in the cloud and cannot launch local `stdio` servers or access your OS keyring. To use `tum-mail` with your ChatGPT account, use **OpenAI Codex** (CLI or Desktop App, signed in with ChatGPT) via Option A, Option B, or the MCP setup above.
 
 ---
 

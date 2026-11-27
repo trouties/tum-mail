@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TUM Mail icon">
+  <!-- ~10% transparent outer margin for clean rendering on both light and dark UI cards -->
+  <rect x="28" y="48" width="176" height="128" rx="18" fill="#3070B3" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M36 58 L116 118 L196 58" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 164 L88 118 M196 164 L144 118" fill="none" stroke="#DCE9F7" stroke-width="7" stroke-linecap="round"/>
+  <!-- Scheduled-send clock badge -->
+  <circle cx="192" cy="176" r="40" fill="#0F2C4C" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M192 152 V176 L208 186" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

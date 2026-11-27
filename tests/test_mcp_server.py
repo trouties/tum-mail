@@ -80,6 +80,26 @@ class TestMcpServer(unittest.TestCase):
             srv.server_close()
             tmp.cleanup()
 
+    def test_mcp_protocol_version_negotiation(self) -> None:
+        cases = [
+            ("2025-06-18", "2025-06-18"),
+            ("2025-11-25", "2025-11-25"),
+            ("2026-07-28", "2025-11-25"),
+        ]
+        for requested, expected in cases:
+            req = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": requested, "capabilities": {}}}
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT_PATH), "mcp"],
+                input=json.dumps(req) + "\n",
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=15,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            resp = json.loads(proc.stdout.strip())
+            self.assertEqual(resp["result"]["protocolVersion"], expected)
+
 
 if __name__ == "__main__":
     unittest.main()

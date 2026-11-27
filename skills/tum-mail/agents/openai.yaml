@@ -1,0 +1,10 @@
+interface:
+  display_name: "TUM Mail"
+  short_description: "Read, search, draft, and schedule TUM Exchange emails"
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#3070B3"
+  default_prompt: "Use $tum-mail to triage my unread TUM emails and highlight messages from professors or exam offices."
+
+policy:
+  allow_implicit_invocation: true

@@ -39,7 +39,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape as xml_escape
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEFAULT_EWS_URL = "https://mail.tum.de/EWS/Exchange.asmx"
 DEFAULT_DOMAIN = "ADS"
 MAX_REF_CACHE = 5000
@@ -3392,9 +3392,10 @@ def run_mcp_server() -> int:
             params = msg.get("params") or {}
 
             if method == "initialize":
-                client_ver = params.get("protocolVersion") or "2024-11-05"
-                supported = {"2024-11-05", "2025-03-26", "2025-06-18"}
-                proto = client_ver if client_ver in supported else "2024-11-05"
+                latest_proto = "2025-11-25"
+                client_ver = params.get("protocolVersion") or latest_proto
+                supported = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
+                proto = client_ver if client_ver in supported else latest_proto
                 resp = {
                     "jsonrpc": "2.0",
                     "id": req_id,

@@ -1,0 +1,45 @@
+{
+  "name": "tum-mail",
+  "version": "1.1.0",
+  "description": "Manage TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) via EWS: read, search, draft, reply, organize, and schedule emails.",
+  "author": {
+    "name": "trouties",
+    "url": "https://github.com/trouties"
+  },
+  "homepage": "https://github.com/trouties/tum-mail#readme",
+  "repository": "https://github.com/trouties/tum-mail",
+  "license": "MIT",
+  "keywords": [
+    "tum",
+    "munich",
+    "email",
+    "exchange",
+    "ews",
+    "lrz",
+    "academic",
+    "scheduler"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TUM Mail",
+    "shortDescription": "Read, search, draft, and schedule TUM Exchange emails",
+    "longDescription": "Operate TUM / MWN Exchange mailboxes (mail.tum.de, xmail.mwn.de) directly from Codex on Windows, macOS, and Linux: triage unread mail, search with Exchange AQS, read threads and meeting invites, draft replies, download attachments, and schedule server-side deferred sends.",
+    "developerName": "trouties",
+    "category": "Communication",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/trouties/tum-mail",
+    "defaultPrompt": [
+      "Triage my unread TUM emails and group important messages first",
+      "Search my TUM mailbox for emails about thesis or exam dates",
+      "Draft a polite reply to the latest email thread and preview it"
+    ],
+    "brandColor": "#3070B3",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
+}

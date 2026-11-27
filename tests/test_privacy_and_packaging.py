@@ -78,15 +78,57 @@ class TestPrivacyAndPackaging(unittest.TestCase):
         self.assertEqual(gem_manifest["name"], "tum-mail")
         self.assertEqual(gem_manifest["version"], tummail.VERSION)
 
+        codex_manifest = json.loads((REPO_ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(codex_manifest["name"], "tum-mail")
+        self.assertEqual(codex_manifest["version"], tummail.VERSION)
+        self.assertTrue((REPO_ROOT / codex_manifest["skills"]).is_dir())
+        self.assertTrue((REPO_ROOT / codex_manifest["skills"] / "tum-mail" / "SKILL.md").is_file())
+        iface = codex_manifest["interface"]
+        self.assertEqual(iface["displayName"], "TUM Mail")
+        self.assertTrue(iface["shortDescription"])
+        self.assertTrue(iface["longDescription"])
+        self.assertTrue(iface["category"])
+        self.assertLessEqual(len(iface["defaultPrompt"]), 3)
+        for prompt in iface["defaultPrompt"]:
+            self.assertLessEqual(len(prompt), 128)
+        self.assertTrue((REPO_ROOT / iface["logo"]).is_file())
+        self.assertTrue((REPO_ROOT / iface["composerIcon"]).is_file())
+
+        codex_mkt = json.loads((REPO_ROOT / ".agents" / "plugins" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(codex_mkt["name"], "tum-mail-marketplace")
+        self.assertTrue(codex_mkt["interface"]["displayName"])
+        entry = codex_mkt["plugins"][0]
+        self.assertEqual(entry["name"], "tum-mail")
+        self.assertEqual(entry["source"], {"source": "local", "path": "./"})
+        self.assertIn(entry["policy"]["installation"], {"NOT_AVAILABLE", "AVAILABLE", "INSTALLED_BY_DEFAULT"})
+        self.assertIn(entry["policy"]["authentication"], {"ON_INSTALL", "ON_USE"})
+        self.assertTrue(entry["category"])
+
     def test_skill_md_frontmatter_and_size(self) -> None:
-        skill_text = (REPO_ROOT / "skills" / "tum-mail" / "SKILL.md").read_text(encoding="utf-8")
+        skill_dir = REPO_ROOT / "skills" / "tum-mail"
+        skill_text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
         lines = skill_text.splitlines()
         self.assertLess(len(lines), 250)
         self.assertEqual(lines[0].strip(), "---")
         self.assertIn("name: tum-mail", skill_text)
         self.assertIn("description:", skill_text)
-        self.assertTrue((REPO_ROOT / "skills" / "tum-mail" / "references" / "aqs-and-ews.md").is_file())
-        self.assertTrue((REPO_ROOT / "skills" / "tum-mail" / "references" / "setup-and-troubleshooting.md").is_file())
+        self.assertTrue((skill_dir / "references" / "aqs-and-ews.md").is_file())
+        self.assertTrue((skill_dir / "references" / "setup-and-troubleshooting.md").is_file())
+
+        openai_yaml = (skill_dir / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("interface:", openai_yaml)
+        fields = dict(re.findall(r'^\s+([a-z_]+):\s*"([^"]+)"\s*$', openai_yaml, re.MULTILINE))
+        self.assertEqual(fields.get("display_name"), "TUM Mail")
+        self.assertIn("short_description", fields)
+        self.assertGreaterEqual(len(fields["short_description"]), 25)
+        self.assertLessEqual(len(fields["short_description"]), 64)
+        self.assertIn("$tum-mail", fields.get("default_prompt", ""))
+        self.assertTrue((skill_dir / fields["icon_small"]).is_file())
+        self.assertTrue((skill_dir / fields["icon_large"]).is_file())
+        self.assertEqual(
+            (REPO_ROOT / "assets" / "logo.svg").read_text(encoding="utf-8"),
+            (skill_dir / "assets" / "logo.svg").read_text(encoding="utf-8"),
+        )
 
 
 if __name__ == "__main__":
