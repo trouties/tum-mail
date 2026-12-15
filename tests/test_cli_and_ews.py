@@ -23,6 +23,7 @@ class MockEwsState:
         self.expected_password = expected_password
         self.auth_attempts = 0
         self.requests: list[str] = []
+        self.last_find = ""
         self.items: dict[str, dict] = {
             "EWS-MSG-1": {
                 "id": "EWS-MSG-1",
@@ -218,6 +219,7 @@ def start_mock_ews(state: MockEwsState):
                 )
 
             if op == "FindItem":
+                state.last_find = body
                 p = op_el.find(".//m:ParentFolderIds/*", tummail.NS)
                 folder_id = p.attrib.get("Id", "inbox") if p is not None else "inbox"
                 has_defer_restr = op_el.find(".//m:Restriction/t:Exists", tummail.NS) is not None
@@ -545,6 +547,20 @@ class TestCliAndEws(unittest.TestCase):
         rc, prg_ok = run_cli(["purge", "--id", rref, "--force"])
         self.assertEqual(rc, 0)
         self.assertEqual(prg_ok["status"], "purged")
+
+    def test_flagged_filter(self) -> None:
+        run_cli(["config", "set", "ews", self.ews_url])
+        run_cli(["auth", "setup", "--user", "ab12xyz", "--password-stdin", "--backend", "file"], stdin_text="CorrectPass!\n")
+
+        rc, _ = run_cli(["list", "--flagged"])
+        self.assertEqual(rc, 0)
+        self.assertIn('PropertyTag="0x1090"', self.state.last_find)
+        self.assertNotIn("item:FlagStatus", self.state.last_find)
+
+        rc, res = run_cli(["list", "--query", "from:prof", "--flagged"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(res["query"], "from:prof isflagged:true")
+        self.assertIn("isflagged:true", self.state.last_find)
 
 
 if __name__ == "__main__":

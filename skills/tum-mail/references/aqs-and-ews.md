@@ -13,9 +13,10 @@ Space-separated terms are ANDed by Exchange. Search covers one folder at a time 
 | `"..."` | `"permitted aids"` | Exact phrase across indexed fields |
 | `hasattachments:` | `hasattachments:true` | `true` or `false` |
 | `isread:` | `isread:false` | `true` or `false` |
+| `isflagged:` | `isflagged:true` | `true` or `false` |
 | `received:` | `received:>=2026-11-01` | Keep the colon before `>=` / `<` (day granularity) |
 
-When `--query` is combined with `--unread`, `--has-attachments`, `--since`, or `--before`, `tummail.py` automatically translates those flags into AQS terms because Exchange EWS rejects combining `<m:QueryString>` and `<m:Restriction>` in the same `FindItem` call.
+When `--query` is combined with `--unread`, `--flagged`, `--has-attachments`, `--since`, or `--before`, `tummail.py` automatically translates those flags into AQS terms because Exchange EWS rejects combining `<m:QueryString>` and `<m:Restriction>` in the same `FindItem` call.
 
 ## 2. Server-Side Deferred Sending (`PidTagDeferredSendTime`)
 

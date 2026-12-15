@@ -1796,7 +1796,7 @@ class MailService:
         if unread:
             clauses.append('<t:IsEqualTo><t:FieldURI FieldURI="message:IsRead"/><t:FieldURIOrConstant><t:Constant Value="false"/></t:FieldURIOrConstant></t:IsEqualTo>')
         if flagged:
-            clauses.append('<t:IsEqualTo><t:FieldURI FieldURI="item:FlagStatus"/><t:FieldURIOrConstant><t:Constant Value="Flagged"/></t:FieldURIOrConstant></t:IsEqualTo>')
+            clauses.append('<t:IsEqualTo><t:ExtendedFieldURI PropertyTag="0x1090" PropertyType="Integer"/><t:FieldURIOrConstant><t:Constant Value="2"/></t:FieldURIOrConstant></t:IsEqualTo>')
         if has_att:
             clauses.append('<t:IsEqualTo><t:FieldURI FieldURI="item:HasAttachments"/><t:FieldURIOrConstant><t:Constant Value="true"/></t:FieldURIOrConstant></t:IsEqualTo>')
         if since:
@@ -2005,6 +2005,8 @@ class MailService:
         if q:
             if unread:
                 q += " isread:false"
+            if flagged:
+                q += " isflagged:true"
             if has_attachments:
                 q += " hasattachments:true"
             if since:
